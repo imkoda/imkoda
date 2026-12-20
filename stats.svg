@@ -1,35 +1,71 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-  <rect x="0.5" y="0.5" width="499" height="249" rx="14" fill="#0d1117" stroke="#30363d"/>
-  <text x="30" y="42" fill="#e6edf3" font-size="18" font-weight="600">Code stats</text>
-  <text x="470" y="42" fill="#7d8590" font-size="12" text-anchor="end">public + private repos</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="820" height="296" viewBox="0 0 820 296" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#41b883"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.15" cy="0.25" r="0.5">
+      <stop offset="0" stop-color="#5b6cff" stop-opacity="0.18"/><stop offset="1" stop-color="#5b6cff" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .bar { transform-box: fill-box; transform-origin: left; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .lbl { fill: #7d8590; font-size: 11px; letter-spacing: 2px; font-weight: 600; }
+      .muted { fill: #7d8590; font-size: 13px; }
+      .name { fill: #e6edf3; font-size: 13px; }
+      .pct { fill: #e6edf3; font-size: 13px; font-weight: 600; text-anchor: end; }
+    </style>
+  </defs>
 
-  <g font-size="12" fill="#7d8590">
-    <text x="30" y="88" fill="#e6edf3" font-size="26" font-weight="700">1.17M</text>
-    <text x="30" y="106">lines of code</text>
-    <text x="190" y="88" fill="#e6edf3" font-size="26" font-weight="700">16</text>
-    <text x="190" y="106">repositories</text>
-    <text x="330" y="88" fill="#e6edf3" font-size="26" font-weight="700">17</text>
-    <text x="330" y="106">languages</text>
-  </g>
+  <rect x="0.5" y="0.5" width="819" height="295" rx="16" fill="url(#bg)" stroke="#30363d"/>
+  <rect x="0.5" y="0.5" width="819" height="295" rx="16" fill="url(#glow)"/>
 
-  <clipPath id="bar"><rect x="30" y="128" width="440" height="10" rx="5"/></clipPath>
-  <g clip-path="url(#bar)">
-    <rect x="30" y="128" width="243" height="10" fill="#5b6cff"/>
-    <rect x="273" y="128" width="76" height="10" fill="#41b883"/>
-    <rect x="349" y="128" width="57" height="10" fill="#e34c26"/>
-    <rect x="406" y="128" width="25" height="10" fill="#f1e05a"/>
-    <rect x="431" y="128" width="20" height="10" fill="#3178c6"/>
-    <rect x="451" y="128" width="10" height="10" fill="#3572a5"/>
-    <rect x="461" y="128" width="9" height="10" fill="#8b949e"/>
-  </g>
+  <!-- left: totals -->
+  <text x="32" y="44" class="lbl">CODE STATS</text>
+  <text x="30" y="108" font-size="56" font-weight="800" fill="url(#accent)">1.17M</text>
+  <text x="32" y="132" class="muted">lines of code</text>
 
-  <g font-size="12" fill="#e6edf3">
-    <circle cx="35" cy="166" r="5" fill="#5b6cff"/><text x="47" y="170">Lua <tspan fill="#7d8590">55.2%</tspan></text>
-    <circle cx="185" cy="166" r="5" fill="#41b883"/><text x="197" y="170">Vue <tspan fill="#7d8590">17.2%</tspan></text>
-    <circle cx="335" cy="166" r="5" fill="#e34c26"/><text x="347" y="170">HTML <tspan fill="#7d8590">13.0%</tspan></text>
-    <circle cx="35" cy="194" r="5" fill="#f1e05a"/><text x="47" y="198">JavaScript <tspan fill="#7d8590">5.8%</tspan></text>
-    <circle cx="185" cy="194" r="5" fill="#3178c6"/><text x="197" y="198">TypeScript <tspan fill="#7d8590">4.5%</tspan></text>
-    <circle cx="335" cy="194" r="5" fill="#3572a5"/><text x="347" y="198">Python <tspan fill="#7d8590">2.2%</tspan></text>
-    <circle cx="35" cy="222" r="5" fill="#8b949e"/><text x="47" y="226">Other <tspan fill="#7d8590">2.1%</tspan> <tspan fill="#7d8590" font-size="11">&#183; CSS, SCSS, Shell, PowerShell, C, SQL, Docker&#8230;</tspan></text>
+  <rect x="32" y="156" width="126" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="48" y="194" fill="#e6edf3" font-size="26" font-weight="700">16</text>
+  <text x="48" y="216" class="muted" font-size="12">repositories</text>
+  <rect x="170" y="156" width="126" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="186" y="194" fill="#e6edf3" font-size="26" font-weight="700">17</text>
+  <text x="186" y="216" class="muted" font-size="12">languages</text>
+  <text x="32" y="270" class="muted" font-size="11">public + private repos · forks excluded</text>
+
+  <line x1="328" y1="32" x2="328" y2="264" stroke="#30363d"/>
+
+  <!-- right: languages -->
+  <text x="360" y="44" class="lbl">LANGUAGES</text>
+  <g>
+    <circle cx="365" cy="76" r="5" fill="#5b6cff"/><text x="380" y="81" class="name">Lua</text>
+    <rect x="480" y="72" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="72" width="260" height="8" rx="4" fill="#5b6cff"/>
+    <text x="788" y="81" class="pct">55.2%</text>
+
+    <circle cx="365" cy="106" r="5" fill="#41b883"/><text x="380" y="111" class="name">Vue</text>
+    <rect x="480" y="102" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="102" width="81" height="8" rx="4" fill="#41b883" style="animation-delay:.08s"/>
+    <text x="788" y="111" class="pct">17.2%</text>
+
+    <circle cx="365" cy="136" r="5" fill="#e34c26"/><text x="380" y="141" class="name">HTML</text>
+    <rect x="480" y="132" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="132" width="61" height="8" rx="4" fill="#e34c26" style="animation-delay:.16s"/>
+    <text x="788" y="141" class="pct">13.0%</text>
+
+    <circle cx="365" cy="166" r="5" fill="#f1e05a"/><text x="380" y="171" class="name">JavaScript</text>
+    <rect x="480" y="162" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="162" width="27" height="8" rx="4" fill="#f1e05a" style="animation-delay:.24s"/>
+    <text x="788" y="171" class="pct">5.8%</text>
+
+    <circle cx="365" cy="196" r="5" fill="#3178c6"/><text x="380" y="201" class="name">TypeScript</text>
+    <rect x="480" y="192" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="192" width="21" height="8" rx="4" fill="#3178c6" style="animation-delay:.32s"/>
+    <text x="788" y="201" class="pct">4.5%</text>
+
+    <circle cx="365" cy="226" r="5" fill="#3572a5"/><text x="380" y="231" class="name">Python</text>
+    <rect x="480" y="222" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="222" width="10" height="8" rx="4" fill="#3572a5" style="animation-delay:.40s"/>
+    <text x="788" y="231" class="pct">2.2%</text>
+
+    <circle cx="365" cy="256" r="5" fill="#8b949e"/><text x="380" y="261" class="name">Other</text>
+    <rect x="480" y="252" width="260" height="8" rx="4" fill="#21262d"/><rect class="bar" x="480" y="252" width="10" height="8" rx="4" fill="#8b949e" style="animation-delay:.48s"/>
+    <text x="788" y="261" class="pct">2.1%</text>
   </g>
 </svg>
