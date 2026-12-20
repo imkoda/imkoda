@@ -34,7 +34,7 @@
     <circle class="orb o2" cx="200" cy="400" r="100" fill="#3178c6" fill-opacity=".6"/>
   </g>
   <rect width="900" height="432" fill="url(#dots)"/>
-  <rect class="sweep" width="300" height="420" fill="url(#sweep)"/>
+  <rect class="sweep" width="300" height="432" fill="url(#sweep)"/>
 </g>
 <rect x=".5" y=".5" width="899" height="431" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 
