@@ -1,3 +1,1 @@
-<p align="center">
-  <img src="./stats.svg" alt="Code stats" />
-</p>
+<img src="./stats.svg" alt="Code stats" width="100%" />
